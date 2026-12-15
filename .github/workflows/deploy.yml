@@ -28,10 +28,14 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Install image processing dependency
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Prepare mobile-safe website assets
+        run: python scripts/prepare_site.py
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: "./dist"
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
