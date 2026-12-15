@@ -19,26 +19,8 @@ data_uris = re.findall(r"data:image/webp;base64,([A-Za-z0-9+/=]+)", html)
 if len(data_uris) < 9:
     raise SystemExit(f"Expected at least 9 embedded WebP images; found {len(data_uris)}")
 
-# Reuse the project's existing images so published visuals do not rely on hotlinked hosts.
-reef_photo = data_uris[0]
-safety_photo = data_uris[5]
-education_photo = data_uris[3]
-exchange_photo = data_uris[8]
-external_images = {
-    "https://cfmar.nkust.edu.tw/var/file/51/1051/img/2169/470509454.jpg": reef_photo,
-    "https://cfmar.nkust.edu.tw/var/file/51/1051/img/2319/377985689.jpg": safety_photo,
-    "https://cfmar.nkust.edu.tw/var/file/51/1051/img/2319/IMG_7829.jpg": education_photo,
-}
-for url, encoded in external_images.items():
-    html = html.replace(url, f"data:image/webp;base64,{encoded}")
-
-# Use the international exchange photo for the latest-news visual.
-news_css = (
-    '.news-visual{background-image:linear-gradient(145deg,rgba(5,39,61,.08),rgba(5,39,61,.02)),'
-    f'url("data:image/webp;base64,{exchange_photo}")!important;}}'
-)
-html = html.replace("</style>", news_css + "\n  </style>", 1)
-
+# Keep every original image in its original section and position.
+# Only convert WebP data URIs already embedded in this HTML to local JPEG files.
 # Convert each unique embedded WebP image to a JPEG file and rewrite references to local assets.
 if OUTPUT_DIR.exists():
     import shutil
@@ -70,7 +52,6 @@ OUTPUT.write_text(html, encoding="utf-8")
 (OUTPUT_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
 remaining_webp = html.count("data:image/webp;base64,")
-remaining_external = sum(html.count(url) for url in external_images)
-if remaining_webp or remaining_external:
-    raise SystemExit(f"Image preparation incomplete: WebP={remaining_webp}, external={remaining_external}")
+if remaining_webp:
+    raise SystemExit(f"Image preparation incomplete: WebP={remaining_webp}")
 print(f"Prepared {OUTPUT} ({OUTPUT.stat().st_size:,} bytes) with {asset_count} local JPEG assets.")
