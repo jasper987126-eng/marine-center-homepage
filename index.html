@@ -706,6 +706,169 @@ footer{background:#031321;border-top:1px solid rgba(111,194,199,.2);padding:64px
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+
+/* V5.23 — touch-device fallback.
+   Some Android in-app browsers report a desktop-sized layout viewport.
+   Use the primary pointer type as a second signal so phones do not keep
+   the desktop fixed rail even when their reported CSS width is unusual. */
+@media (pointer: coarse) {
+  html,body{max-width:100%!important;overflow-x:hidden!important}
+  .topbar,main,footer{margin-left:0!important;transition:none!important}
+  .topbar{width:100%!important}
+  .topbar .container{
+    width:calc(100% - 40px)!important;max-width:1100px!important;margin:0 auto!important;
+    padding:7px 0!important;display:flex!important;align-items:center!important;
+    justify-content:space-between!important;gap:12px!important;
+  }
+  header.side-rail{
+    position:sticky!important;top:0!important;left:auto!important;right:auto!important;bottom:auto!important;
+    z-index:500!important;width:100%!important;height:auto!important;min-height:72px!important;
+    display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
+    gap:14px!important;padding:10px 18px!important;margin:0!important;overflow:visible!important;
+    border:0!important;border-bottom:1px solid rgba(126,208,213,.22)!important;border-radius:0!important;
+    background:rgba(3,17,31,.97)!important;box-shadow:0 8px 24px rgba(0,0,0,.16)!important;
+    backdrop-filter:blur(16px)!important;transition:none!important;
+  }
+  header.side-rail:hover,header.side-rail:focus-within{width:100%!important;align-items:center!important}
+  .side-rail .rail-brand,.side-rail:not(:hover):not(:focus-within) .rail-brand{
+    position:relative!important;width:auto!important;min-width:0!important;height:auto!important;min-height:48px!important;
+    flex:0 1 auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;
+    justify-content:flex-start!important;gap:10px!important;padding:0!important;margin:0!important;overflow:hidden!important;
+  }
+  .side-rail .rail-brand img,.side-rail:not(:hover):not(:focus-within) .rail-brand img{
+    display:block!important;visibility:visible!important;opacity:1!important;width:44px!important;height:44px!important;
+    min-width:44px!important;max-width:44px!important;min-height:44px!important;max-height:44px!important;
+    flex:0 0 44px!important;object-fit:cover!important;object-position:center!important;
+    border-radius:50%!important;border:1px solid rgba(105,217,209,.45)!important;filter:none!important;
+  }
+  .side-rail .rail-brand-copy,.side-rail:not(:hover):not(:focus-within) .rail-brand-copy{
+    display:flex!important;flex-direction:column!important;justify-content:center!important;
+    min-width:0!important;opacity:1!important;transform:none!important;color:#eaf6f7!important;
+    white-space:normal!important;line-height:1.25!important;
+  }
+  .side-rail .rail-brand-copy strong{font-size:13px!important;font-weight:700!important}
+  .side-rail .rail-brand-copy small{font-size:9px!important;color:#9db9c5!important}
+  .side-rail .rail-brand:before,.side-rail .rail-brand:after{content:none!important;display:none!important}
+  .rail-caption,.rail-bottom{display:none!important}
+  .side-rail .menu-btn{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    flex:0 0 auto!important;min-height:42px!important;padding:8px 13px!important;margin-left:auto!important;
+    border:1px solid rgba(105,217,209,.42)!important;border-radius:9px!important;
+    background:rgba(32,181,176,.09)!important;color:#dff8f5!important;
+    font-size:13px!important;font-weight:700!important;white-space:nowrap!important;cursor:pointer!important;
+  }
+  .side-rail .nav-links,.side-rail:not(:hover):not(:focus-within) .nav-links{
+    position:absolute!important;top:100%!important;left:0!important;right:0!important;bottom:auto!important;
+    display:none!important;flex:none!important;flex-direction:column!important;align-items:stretch!important;
+    justify-content:flex-start!important;gap:4px!important;width:100%!important;max-width:none!important;
+    max-height:calc(100vh - 82px)!important;max-height:calc(100dvh - 82px)!important;
+    overflow-y:auto!important;overflow-x:hidden!important;margin:0!important;padding:12px 18px 18px!important;
+    background:rgba(3,20,35,.985)!important;border:0!important;border-top:1px solid rgba(126,208,213,.18)!important;
+    border-bottom:1px solid rgba(126,208,213,.2)!important;box-shadow:0 18px 35px rgba(0,0,0,.3)!important;
+  }
+  .side-rail .nav-links.open,.side-rail:not(:hover):not(:focus-within) .nav-links.open{display:flex!important}
+  .side-rail .nav-links a,.side-rail:not(:hover):not(:focus-within) .nav-links a{
+    display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:13px!important;
+    width:100%!important;min-width:0!important;height:auto!important;min-height:46px!important;
+    padding:10px 12px!important;margin:0!important;border:1px solid transparent!important;border-radius:9px!important;
+    color:#dcebf0!important;font-size:14px!important;white-space:normal!important;
+  }
+  .side-rail .nav-links a span,.side-rail:not(:hover):not(:focus-within) .nav-links a span{
+    display:inline!important;opacity:1!important;visibility:visible!important;transform:none!important;
+    font-size:14px!important;color:inherit!important;
+  }
+  .side-rail .nav-links a .nav-icon,.side-rail:not(:hover):not(:focus-within) .nav-links a .nav-icon{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    width:26px!important;height:26px!important;min-width:26px!important;flex:0 0 26px!important;color:#72d4d0!important;
+  }
+  .side-rail .nav-links a .nav-icon svg{
+    display:block!important;width:22px!important;height:22px!important;fill:none!important;stroke:currentColor!important;
+    stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+  }
+  .side-rail .nav-links a:before{display:none!important;content:none!important}
+  .side-rail .nav-links a:hover,.side-rail .nav-links a.active{
+    background:rgba(32,181,176,.13)!important;border-color:rgba(105,217,209,.22)!important;color:#fff!important;
+  }
+  .side-rail .nav-links a.active{box-shadow:inset 3px 0 #ff824d!important}
+  .side-rail .nav-links .nav-cta{
+    display:flex!important;align-self:stretch!important;margin:8px 0 0!important;
+    border:1px solid rgba(232,201,140,.38)!important;color:#f2dfb8!important;
+  }
+  .container{width:calc(100% - 40px)!important;max-width:1100px!important}
+  .hero{width:100%!important;background-position:center center,60% center!important;background-size:auto,cover!important}
+}
+
+/* Touch tablets and phones in desktop-site mode use a compact two-column layout. */
+@media (pointer: coarse) and (min-width: 701px) {
+  .container{width:calc(100% - 56px)!important;max-width:960px!important}
+  .hero{min-height:580px!important}
+  .hero-content{max-width:680px!important;padding:88px 0 120px!important}
+  .hero h1{font-size:clamp(42px,5.5vw,64px)!important}
+  .focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important}
+  .focus-image{height:205px!important}
+  .statement .container{grid-template-columns:1fr 1fr!important;gap:28px!important}
+  .news-layout{grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr)!important;gap:24px!important}
+  .news-item{grid-template-columns:76px 72px minmax(0,1fr)!important;gap:8px!important}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px!important}
+}
+
+/* Touch phones always get the narrow single-column composition. */
+@media (pointer: coarse) and (max-width: 700px) {
+  .topbar .container{width:calc(100% - 28px)!important;gap:8px!important}
+  .topbar .container span{max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px!important;letter-spacing:.05em!important}
+  .topbar .container a{flex:0 0 auto;font-size:9px!important}
+  header.side-rail{min-height:68px!important;padding:9px 14px!important;gap:10px!important}
+  .side-rail .rail-brand img,.side-rail:not(:hover):not(:focus-within) .rail-brand img{
+    width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;
+    min-height:42px!important;max-height:42px!important;flex-basis:42px!important;
+  }
+  .side-rail .rail-brand-copy strong{font-size:12px!important}
+  .side-rail .rail-brand-copy small{font-size:8px!important}
+  .side-rail .menu-btn{min-height:40px!important;padding:7px 11px!important;font-size:12px!important}
+  .side-rail .nav-links,.side-rail:not(:hover):not(:focus-within) .nav-links{padding:10px 14px 16px!important;max-height:calc(100dvh - 72px)!important}
+  .side-rail .nav-links a,.side-rail:not(:hover):not(:focus-within) .nav-links a{min-height:44px!important;padding:9px 11px!important}
+  .container{width:calc(100% - 32px)!important;max-width:600px!important}
+  section{padding:62px 0!important}
+  .hero{min-height:clamp(590px,calc(100svh - 68px),760px)!important;background-position:center center,62% center!important;background-size:auto,cover!important}
+  .hero:before{background:linear-gradient(0deg,rgba(4,20,35,.68),rgba(4,20,35,.12) 55%,rgba(4,20,35,.08))!important}
+  .hero:after{display:none!important;content:none!important}
+  .hero-content{width:100%!important;max-width:100%!important;padding:clamp(76px,11vh,104px) 0 108px!important}
+  .eyebrow{font-size:9px!important;letter-spacing:.15em!important;gap:8px!important}
+  .eyebrow:before{width:22px!important}
+  .hero h1{font-size:clamp(36px,9.5vw,46px)!important;line-height:1.3!important;letter-spacing:.025em!important;margin:20px 0 18px!important}
+  .hero p{max-width:100%!important;font-size:14px!important;line-height:1.9!important;margin:0 0 24px!important}
+  .hero-actions{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:11px!important;max-width:260px!important}
+  .hero-actions .btn{width:100%!important;min-height:50px!important;justify-content:center!important;padding:12px 18px!important;font-size:13px!important}
+  .section-head{display:block!important;margin-bottom:26px!important}
+  .section-title{font-size:clamp(27px,7vw,34px)!important}
+  .section-desc{max-width:none!important;margin-top:12px!important;font-size:13px!important;line-height:1.9!important}
+  .focus-grid{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+  .focus-image{height:clamp(190px,58vw,250px)!important}
+  .focus-body{padding:20px!important}
+  .statement .container{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}
+  .stat-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .stat{padding:15px!important}
+  .stat strong{font-size:22px!important}
+  .news-layout{grid-template-columns:minmax(0,1fr)!important;gap:20px!important}
+  .news-visual{grid-row:auto!important;min-height:205px!important}
+  .news-item{grid-template-columns:70px 68px minmax(0,1fr)!important;gap:7px!important}
+  .news-date{font-size:9px!important}
+  .news-tag{font-size:9px!important;padding:4px 6px!important}
+  .news-item a{font-size:12px!important;line-height:1.65!important;overflow-wrap:anywhere}
+  .contact-inner{align-items:flex-start!important;flex-direction:column!important;gap:16px!important}
+  .footer-grid{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}
+  .footer-contact{font-size:14px!important;line-height:2.1!important}
+  .footer-links{font-size:13px!important}
+  .copyright{display:flex!important;flex-direction:column!important;gap:5px!important;line-height:1.8!important}
+  .activity-records{padding:62px 0 70px!important}
+  .activity-slides{aspect-ratio:4/3!important;min-height:0!important;max-height:none!important}
+  .activity-caption{padding:20px 50px 16px 14px!important;font-size:12px!important;line-height:1.6!important}
+  .activity-arrow{width:34px!important;height:48px!important;font-size:30px!important}
+  .activity-pagination{margin:16px auto 0!important;gap:8px!important}
+  .activity-dot{width:7px!important;height:7px!important}
+  .footer-links{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
 </style>
 </head>
 <body>
