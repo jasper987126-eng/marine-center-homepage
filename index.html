@@ -609,7 +609,72 @@ footer{background:#031321;border-top:1px solid rgba(111,194,199,.2);padding:64px
   .topbar .container{width:calc(100% - 20px)!important}
   main .container,footer .container{width:calc(100% - 24px)!important}
 }
-\n  </style>
+\n  
+
+/* V5.21 — restore the sea-turtle mark and refine the portrait-phone hero. */
+@media (max-width:700px) and (orientation:portrait){
+  /* Keep the original uploaded turtle image in the navigation rail. */
+  .side-rail .rail-brand{
+    width:40px!important;height:40px!important;min-width:40px!important;
+    flex:0 0 40px!important;padding:0!important;margin:0!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    overflow:hidden!important;
+  }
+  .side-rail .rail-brand img{
+    display:block!important;visibility:visible!important;opacity:1!important;
+    width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;
+    min-height:40px!important;max-height:40px!important;flex:0 0 40px!important;
+    object-fit:cover!important;object-position:center 43%!important;
+    border-radius:50%!important;border:1px solid rgba(105,217,209,.65)!important;
+    filter:none!important;
+  }
+  .side-rail .rail-brand-copy{display:none!important}
+  .side-rail .rail-brand::before,.side-rail .rail-brand::after{
+    content:none!important;display:none!important;background-image:none!important;
+  }
+
+  /* Crop a little more of the lower edge of the existing hero image. */
+  .hero{
+    min-height:660px!important;
+    background-size:auto 125%!important;
+    background-position:58% 30%!important;
+    background-repeat:no-repeat!important;
+  }
+  .hero:before{
+    background:linear-gradient(
+      0deg,
+      rgba(4,20,35,.78) 0%,
+      rgba(4,20,35,.26) 28%,
+      transparent 58%
+    )!important;
+  }
+  .hero-content{
+    padding:100px 0 112px!important;
+    max-width:100%!important;
+  }
+  .hero h1{
+    font-size:clamp(36px,10vw,42px)!important;
+    line-height:1.28!important;
+    letter-spacing:.04em!important;
+    margin:22px 0 18px!important;
+  }
+  .hero p{
+    max-width:100%!important;
+    font-size:14px!important;
+    line-height:1.95!important;
+    margin-bottom:26px!important;
+  }
+  .hero-actions{gap:12px!important}
+  .hero-actions .btn{
+    min-height:52px!important;
+    min-width:154px!important;
+    justify-content:center!important;
+    padding:12px 20px!important;
+  }
+  .hero-meta{display:none!important}
+}
+
+  </style>
 </head>
 <body>
   <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="網站載入中">
