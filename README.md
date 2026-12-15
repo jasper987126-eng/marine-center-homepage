@@ -4,14 +4,14 @@
 
 ## 專案內容
 
-- `index.html`：單頁式首頁，CSS、JavaScript 與七張活動照片皆已整合於檔案中。
+- `index.html`：單頁式首頁與七張活動紀錄照片原始資料。
+- `scripts/prepare_site.py`：將圖片轉成 JPEG 並輸出為本機靜態資產，避免手機瀏覽器相容性與外站圖片連線問題。
 - `.github/workflows/deploy.yml`：GitHub Pages 自動部署工作流程。
-- `.nojekyll`：停用 GitHub Pages 的 Jekyll 處理，直接發布靜態網站。
 
 ## 網站功能
 
 - 深海藍與海洋青綠為主的視覺設計。
-- 桌面版左側收合式導覽列，支援鍵盤焦點操作；手機版採窄螢幕導覽。
+- 桌面版左側收合式導覽列；手機直立版維持左側垂直圖示導覽，手機橫向版採底部橫列導覽。
 - 進站載入畫面與進度條。
 - 研究領域、中心願景、最新消息、活動紀錄、聯絡資訊等單頁區塊。
 - 活動紀錄提供七張照片輪播、左右切換、七個同步指示點及每兩秒自動播放。
@@ -19,7 +19,7 @@
 
 ## 本機預覽
 
-直接使用 Chrome、Edge 或 Firefox 開啟根目錄的 `index.html`。網站字型與部分中心圖片使用外部公開資源，預覽時建議保持網路連線。
+先安裝 Pillow（`python -m pip install Pillow`），再執行 `python scripts/prepare_site.py`。開啟 `dist/index.html` 即可預覽已完成圖片整理的版本；字型仍會嘗試載入 Google Fonts，離線時會使用系統字型。
 
 ## GitHub Pages 部署
 
@@ -37,7 +37,7 @@ HTML5、CSS3、原生 JavaScript、Responsive Web Design（RWD）、GitHub Pages
 
 ## 備註
 
-本作品為獨立展示用首頁，不會覆蓋或修改學校正式網站。中心 Logo 與部分圖片連結使用原網站公開資源；活動輪播照片則嵌入 `index.html`。
+本作品為獨立展示用首頁，不會覆蓋或修改學校正式網站。部署時會將活動照片轉為 JPEG 靜態資產，並以專案內照片取代外站熱連結圖片。
 
 
 ## UI 設計圖
