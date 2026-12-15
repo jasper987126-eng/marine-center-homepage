@@ -38,3 +38,8 @@ HTML5、CSS3、原生 JavaScript、Responsive Web Design（RWD）、GitHub Pages
 ## 備註
 
 本作品為獨立展示用首頁，不會覆蓋或修改學校正式網站。中心 Logo 與部分圖片連結使用原網站公開資源；活動輪播照片則嵌入 `index.html`。
+
+
+## UI 設計圖
+
+![桌機與手機版 UI 設計圖](design/ui-design.svg)
