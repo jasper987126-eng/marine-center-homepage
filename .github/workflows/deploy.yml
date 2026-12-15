@@ -1,3 +1,4 @@
+# GitHub Pages deployment for the marine center homepage
 name: Deploy to GitHub Pages
 
 on:
