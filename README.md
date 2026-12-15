@@ -43,3 +43,9 @@ HTML5、CSS3、原生 JavaScript、Responsive Web Design（RWD）、GitHub Pages
 ## UI 設計圖
 
 ![桌機與手機版 UI 設計圖](design/ui-design.svg)
+
+
+## V5.20 修正記錄
+
+- 手機直立版導覽列固定於左側，維持垂直圖示排列。
+- 原本內嵌的活動照片轉換為 JPEG，但每張圖片仍保留原本區塊與順序，不替換成其他照片。
