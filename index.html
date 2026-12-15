@@ -566,7 +566,50 @@ footer{background:#031321;border-top:1px solid rgba(111,194,199,.2);padding:64px
     }
     @media(prefers-reduced-motion:reduce){.activity-slide{transition:none}}
 
-  </style>
+  
+/* V5.20 — keep navigation on the left on portrait phones. */
+@media (max-width:700px) and (orientation:portrait){
+  .side-rail{
+    top:72px!important;right:auto!important;left:8px!important;bottom:10px!important;
+    width:52px!important;height:auto!important;min-height:0!important;
+    padding:10px 5px!important;flex-direction:column!important;justify-content:flex-start!important;
+    align-items:center!important;gap:12px!important;border-radius:12px!important;overflow:hidden!important;
+  }
+  .side-rail:hover,.side-rail:focus-within{width:52px!important;align-items:center!important}
+  .side-rail .rail-brand{
+    width:40px!important;height:40px!important;flex:0 0 40px!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    padding:0!important;margin:0!important;overflow:hidden!important;
+  }
+  .side-rail .rail-brand img,.side-rail .rail-brand-copy{display:none!important}
+  .side-rail .rail-brand::before{
+    content:"海"!important;display:flex!important;align-items:center!important;justify-content:center!important;
+    width:36px;height:36px;border-radius:50%;border:1px solid rgba(105,217,209,.65);
+    color:#9ce5df;font-weight:700;font-size:17px;
+    background:linear-gradient(145deg,rgba(56,145,157,.24),rgba(5,30,48,.3));
+  }
+  .rail-caption,.rail-bottom,.menu-btn{display:none!important}
+  .side-rail .nav-links{
+    position:static!important;inset:auto!important;
+    display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+    align-items:center!important;justify-content:flex-start!important;gap:7px!important;
+    margin:0!important;padding:0!important;width:100%!important;overflow:hidden!important;
+  }
+  .side-rail .nav-links a{
+    width:42px!important;min-width:42px!important;height:42px!important;min-height:42px!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    padding:0!important;margin:0!important;gap:0!important;border-radius:9px!important;
+  }
+  .side-rail .nav-links a .nav-icon{
+    width:26px!important;height:26px!important;min-width:26px!important;flex:0 0 26px!important;
+  }
+  .side-rail .nav-links a .nav-icon svg{width:21px!important;height:21px!important}
+  .side-rail .nav-links a span,.side-rail .nav-links .nav-cta{display:none!important}
+  .topbar,main,footer{margin-left:64px!important}
+  .topbar .container{width:calc(100% - 20px)!important}
+  main .container,footer .container{width:calc(100% - 24px)!important}
+}
+\n  </style>
 </head>
 <body>
   <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="網站載入中">
