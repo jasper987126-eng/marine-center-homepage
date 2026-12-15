@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs>
+ <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#061d32"/><stop offset="1" stop-color="#0c5270"/></linearGradient>
+ <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#103d5b"/><stop offset="1" stop-color="#087eaa"/></linearGradient>
+ <filter id="sh"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-opacity=".18"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="#eaf0f3"/>
+<rect width="1600" height="130" fill="url(#sea)"/>
+<text x="62" y="48" fill="#6cddd7" font-family="Arial" font-size="16" letter-spacing="3">NKUST · MARINE AFFAIRS RESEARCH</text>
+<text x="62" y="100" fill="#fff" font-family="sans-serif" font-size="36" font-weight="bold">海洋事務研究中心｜首頁 UI 設計</text>
+<g filter="url(#sh)">
+ <rect x="55" y="165" width="1060" height="770" rx="18" fill="#fff"/>
+ <rect x="55" y="165" width="1060" height="35" rx="18" fill="#d8e4e9"/>
+ <circle cx="80" cy="182" r="5" fill="#fb806f"/><circle cx="98" cy="182" r="5" fill="#f2c05a"/><circle cx="116" cy="182" r="5" fill="#54b88a"/>
+</g>
+<rect x="55" y="200" width="78" height="735" fill="#061d32"/>
+<circle cx="94" cy="252" r="22" fill="#c8efec"/><path d="M80 254 Q94 230 108 254 Q94 272 80 254" fill="#1baeb0"/>
+<g fill="#e4f3f6" font-family="sans-serif" text-anchor="middle" font-size="13"><text x="94" y="320">首頁</text><text x="94" y="375">研究</text><text x="94" y="430">活動</text><text x="94" y="485">願景</text><text x="94" y="540">消息</text><text x="94" y="595">聯絡</text></g>
+<rect x="133" y="200" width="982" height="245" fill="url(#hero)"/>
+<text x="185" y="252" fill="#b7f5ef" font-family="Arial" font-size="12" letter-spacing="2">CENTER FOR MARINE AFFAIRS RESEARCH</text>
+<text x="185" y="318" fill="#fff" font-family="sans-serif" font-size="39" font-weight="bold">探索海洋，</text>
+<text x="185" y="365" fill="#fff" font-family="sans-serif" font-size="39" font-weight="bold">守護未來。</text>
+<text x="185" y="400" fill="#d8eff4" font-family="sans-serif" font-size="14">連結海洋研究、資源保育與教育實踐</text>
+<text x="185" y="425" fill="#ffad8b" font-family="sans-serif" font-size="12">認識研究中心　　探索研究領域</text>
+<rect x="133" y="445" width="982" height="490" fill="#08263e"/>
+<text x="180" y="490" fill="#66ded8" font-family="Arial" font-size="11" letter-spacing="2">RESEARCH FOCUS</text>
+<text x="180" y="525" fill="#fff" font-family="sans-serif" font-size="26" font-weight="bold">研究領域</text>
+<g fill="#113b55" stroke="#28758a">
+ <rect x="180" y="545" width="270" height="105" rx="9"/><rect x="465" y="545" width="270" height="105" rx="9"/><rect x="750" y="545" width="310" height="105" rx="9"/>
+</g>
+<g fill="#f2fbfd" font-family="sans-serif" font-size="17" font-weight="bold"><text x="210" y="590">珊瑚礁保育</text><text x="495" y="590">海域安全教育</text><text x="780" y="590">海洋素養教育</text></g>
+<text x="180" y="700" fill="#66ded8" font-family="Arial" font-size="11" letter-spacing="2">ACTIVITY HIGHLIGHTS</text>
+<text x="180" y="735" fill="#fff" font-family="sans-serif" font-size="26" font-weight="bold">活動紀錄</text>
+<rect x="180" y="755" width="880" height="135" rx="10" fill="#16475f" stroke="#3998a6"/>
+<text x="620" y="810" fill="#fff" font-family="sans-serif" font-size="20" text-anchor="middle">活動照片輪播</text>
+<text x="620" y="840" fill="#c2e5eb" font-family="sans-serif" font-size="13" text-anchor="middle">左右箭頭切換 · 七點式指示 · 每 2 秒自動播放</text>
+<g fill="#7ba9b4"><circle cx="575" cy="870" r="5"/><circle cx="600" cy="870" r="5" fill="#fff"/><circle cx="625" cy="870" r="5"/><circle cx="650" cy="870" r="5"/><circle cx="675" cy="870" r="5"/><circle cx="700" cy="870" r="5"/><circle cx="725" cy="870" r="5"/></g>
+<g filter="url(#sh)">
+ <rect x="1190" y="165" width="350" height="770" rx="35" fill="#071b2c"/>
+ <rect x="1205" y="192" width="320" height="716" rx="22" fill="#08263e"/>
+</g>
+<rect x="1205" y="192" width="320" height="185" rx="22" fill="url(#hero)"/>
+<text x="1232" y="246" fill="#fff" font-family="sans-serif" font-size="26" font-weight="bold">探索海洋，</text>
+<text x="1232" y="282" fill="#fff" font-family="sans-serif" font-size="26" font-weight="bold">守護未來。</text>
+<text x="1232" y="320" fill="#d8eff4" font-family="sans-serif" font-size="11">海洋研究 · 資源保育 · 教育實踐</text>
+<text x="1232" y="420" fill="#fff" font-family="sans-serif" font-size="22" font-weight="bold">研究領域</text>
+<g fill="#113b55" stroke="#28758a"><rect x="1232" y="442" width="266" height="65" rx="8"/><rect x="1232" y="518" width="266" height="65" rx="8"/><rect x="1232" y="594" width="266" height="65" rx="8"/></g>
+<g fill="#f2fbfd" font-family="sans-serif" font-size="14"><text x="1250" y="480">珊瑚礁保育</text><text x="1250" y="556">海域安全教育</text><text x="1250" y="632">海洋素養教育</text></g>
+<text x="1232" y="715" fill="#fff" font-family="sans-serif" font-size="22" font-weight="bold">活動紀錄</text>
+<rect x="1232" y="735" width="266" height="120" rx="8" fill="#16475f" stroke="#3998a6"/>
+<text x="1365" y="800" fill="#fff" font-family="sans-serif" font-size="14" text-anchor="middle">照片輪播區</text>
+<text x="800" y="975" fill="#355b6d" font-family="sans-serif" font-size="15" text-anchor="middle">DESKTOP LAYOUT + MOBILE RESPONSIVE LAYOUT</text>
+</svg>
